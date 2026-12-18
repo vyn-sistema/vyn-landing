@@ -137,3 +137,6 @@ footer{background:#07090f;color:var(--mute);border-top:1px solid var(--line);fon
 footer .in{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 .wa{position:fixed;right:max(16px,3vw);bottom:20px;z-index:6;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -8px #000c}
 .wa svg{width:28px;height:28px}
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ok a{color:inherit;text-decoration:underline}
