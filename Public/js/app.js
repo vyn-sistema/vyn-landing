@@ -1,16 +1,15 @@
-﻿document.addEventListener('DOMContentLoaded', () => {
-  const copyBtn = document.getElementById('copy-email-btn');
-  const toast = document.getElementById('toast');
-  const email = 'vyn.automatizacion@gmail.com';
-
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(email).then(() => {
-        toast.classList.add('show');
-        setTimeout(() => {
-          toast.classList.remove('show');
-        }, 3000);
-      });
-    });
-  }
-});
+// VYN landing: el formulario abre WhatsApp con la consulta escrita
+(function(){
+  var f=document.getElementById('f'),ok=document.getElementById('ok');
+  if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){var el=document.getElementById(id);return el?el.value.trim():''};
+    var txt='Hola VYN, quiero pedir el diagnóstico gratis.\nNombre: '+v('nombre')+
+      (v('negocio')?'\nNegocio: '+v('negocio'):'')+
+      '\nContacto: '+v('contacto-dato')+
+      (v('mensaje')?'\nQuiero automatizar: '+v('mensaje'):'');
+    window.open('https://wa.me/5491121816161?text='+encodeURIComponent(txt),'_blank','noopener');
+    ok.style.display='block'; f.reset();
+  });
+})();
